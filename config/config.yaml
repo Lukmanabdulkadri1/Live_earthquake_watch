@@ -1,0 +1,72 @@
+database:
+  path: C:\Users\Deizo Aftt MAC\KiraProjects\Live_Earthquake_Watch\data\etl_db\etl.db
+  sql_dialect: postgresql
+  type: sqlite
+logging:
+  level: INFO
+notifications:
+  enabled: false
+pipeline:
+  gold:
+    enabled: true
+    models: {}
+    output:
+      enabled: true
+      format: csv
+      path: data/gold
+    tables:
+      gold_live_earthquakes_cluster_enriched:
+        table_name: gold_live_earthquakes_cluster_enriched
+        source_table: raw_live_earthquakes
+        sql_file: sql/gold/gold_live_earthquakes_cluster_enriched.sql
+        materialization: view
+  silver:
+    enabled: true
+    models: {}
+    tables:
+      latest_raw_live_earthquakes:
+        table_name: latest_raw_live_earthquakes
+        source_table: raw_live_earthquakes
+        sql_file: sql/silver/latest_raw_live_earthquakes.sql
+        csv_file: data/silver/latest_raw_live_earthquakes.csv
+        materialization: view
+  schedule:
+    enabled: true
+    stage: all
+    type: interval
+    interval_seconds: 3600
+    time: 02:00
+    cron_expression: 0 2 * * *
+    folder_path: data/incoming
+    target_table: null
+    mode: merge
+    pattern: '*'
+    poll_interval: 3
+    archive_folder: null
+    enforce_contracts: true
+    contract_policy: quarantine
+    default_ingest_mode: merge
+    merge_primary_key: ''
+    cloud_push:
+      enabled: false
+      profile_id: ''
+      schema: gold
+      mode: replace
+project:
+  name: Live_Earthquake_Watch
+  version: 0.1.0
+source:
+  tables:
+    raw_live_earthquakes:
+      type: api
+      table_name: raw_live_earthquakes
+      watch: true
+      watch_mode: append
+      url: https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson
+      method: GET
+      description: Live API feed from earthquake.usgs.gov (append mode).
+      mode: append
+project_root: C:\Users\Deizo Aftt MAC\KiraProjects\Live_Earthquake_Watch
+table_notes:
+  Gold_quake_clusters: Bronze table.
+  gold_live_earthquake_cluster: Cluster table creaated by ML

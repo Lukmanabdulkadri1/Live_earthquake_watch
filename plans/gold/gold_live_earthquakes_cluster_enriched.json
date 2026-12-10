@@ -1,0 +1,17 @@
+{
+  "name": "gold_live_earthquakes_cluster_enriched",
+  "output_table": "gold_live_earthquakes_cluster_enriched",
+  "sources": [
+    {
+      "table_name": "raw_live_earthquakes",
+      "layer": "SILVER",
+      "selection_mode": "ALL"
+    }
+  ],
+  "joins": [],
+  "transformations": [],
+  "filters": [],
+  "calculated_columns": [],
+  "description": "Filtered subset from raw_live_earthquakes",
+  "combination_type": "JOIN"
+}

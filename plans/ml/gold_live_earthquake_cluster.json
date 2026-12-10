@@ -1,0 +1,13 @@
+{
+  "job_type": "clustering",
+  "source_table": "latest_raw_live_earthquakes",
+  "feature_cols": [
+    "mag",
+    "sig",
+    "rms",
+    "lon",
+    "lat"
+  ],
+  "n_clusters": 4,
+  "target_table": "gold_live_earthquake_cluster"
+}

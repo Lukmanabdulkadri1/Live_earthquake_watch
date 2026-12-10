@@ -1,0 +1,26 @@
+# Kira Safe Git Defaults (auto-generated)
+data/etl_db/
+*.db
+*.db-wal
+*.db-shm
+*.duckdb
+*.duckdb.wal
+data/raw/
+data/bronze/
+data/silver/
+
+
+# Secrets & Local Environment
+.env
+*.key
+*.pem
+config/alerts.yaml
+config/alert_history.json
+config/alerts_prefs.json
+
+# App Assets & Python Cache
+src/gui/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
