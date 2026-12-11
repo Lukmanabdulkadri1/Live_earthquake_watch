@@ -2,12 +2,12 @@ dashboards:
 - id: dash_main
   name: Global earthquake Command
   refresh_mode: on_change
-  theme: obsidian
+  theme: midnight
   layout_preset: bento
   global_filter: ''
   created_at: '2026-12-09T10:11:03'
   widgets:
-  - id: w_43kqblfh
+  - id: unpacked_1796997426291_2
     map_mode: choropleth_world
     map_layer_mode: auto
     map_side_legend: auto
@@ -18,11 +18,11 @@ dashboards:
     metric_col: ''
     category_col: status
     map_style: dark
-    title: Active Quakes
+    title: Highest vs Lowest peak Mag by Region
     description: ''
     chart_type: kpi
     table_name: gold_live_earthquake_cluster
-    x_column: status
+    x_column: matched_region
     y_column: mag
     y_columns: null
     split_column: ''
@@ -31,87 +31,10 @@ dashboards:
     icon_column: ''
     race_top_n: 10
     race_cumulative: false
-    pie_label_mode: both
+    pie_label_mode: percent
     show_data_labels: false
     show_grid: true
-    legend_mode: auto
-    ref_line: null
-    line_dots: auto
-    hbar_style: classic
-    line_width: 2.5
-    dot_size: 3.5
-    show_donut_total: true
-    aggregation: COUNT
-    sort_by: metric_desc
-    limit: 500
-    bins: 10
-    number_format: full
-    number_decimals: 1
-    unit_prefix: ''
-    unit_suffix: ''
-    date_format: auto
-    show_axis_titles: false
-    x_axis_label: ''
-    y_axis_label: ''
-    color_palette: vibrant
-    custom_color: '#10b981'
-    width_span: 3
-    height_size: md
-    content: ''
-    image_url: ''
-    caption: ''
-    widget_filter: ''
-    filter_condition: ''
-    kpi_icon_pos: header
-    kpi_icon_name: waves
-    kpi_icon: waves
-    kpi_icon_color: '#f59e0b'
-    kpi_font_color: '#f59e0b'
-    apply_limit_to_kpi: true
-    kpi_style: standard
-    versus_mode: category_split
-    versus_center_title: ''
-    versus_status_text: ''
-    versus_status_col: ''
-    versus_left_cat: ''
-    versus_right_cat: ''
-    versus_left_col: mag
-    versus_right_col: place
-    versus_left_label: ''
-    versus_right_label: ''
-    versus_left_icon: ''
-    versus_right_icon: ''
-    versus_icon_size: md
-    versus_font_size: lg
-    custom_height_px: null
-  - id: w_z1o9613i
-    map_mode: choropleth_world
-    map_layer_mode: auto
-    map_side_legend: auto
-    map_color_ramp: crimson
-    lat_col: lat
-    lon_col: lon
-    label_col: ids
-    metric_col: ''
-    category_col: status
-    map_style: dark
-    title: Peak Magnitude
-    description: ''
-    chart_type: kpi
-    table_name: gold_live_earthquake_cluster
-    x_column: status
-    y_column: mag
-    y_columns: null
-    split_column: ''
-    curve_style: straight
-    time_column: time
-    icon_column: ''
-    race_top_n: 10
-    race_cumulative: false
-    pie_label_mode: both
-    show_data_labels: false
-    show_grid: true
-    legend_mode: auto
+    legend_mode: show
     ref_line: null
     line_dots: auto
     hbar_style: classic
@@ -120,7 +43,7 @@ dashboards:
     show_donut_total: true
     aggregation: MAX
     sort_by: metric_desc
-    limit: 500
+    limit: 100
     bins: 10
     number_format: full
     number_decimals: 1
@@ -130,23 +53,23 @@ dashboards:
     show_axis_titles: false
     x_axis_label: ''
     y_axis_label: ''
-    color_palette: vibrant
+    color_palette: infographic
     custom_color: '#10b981'
-    width_span: 3
-    height_size: md
+    width_span: 6
+    height_size: sm
     content: ''
     image_url: ''
     caption: ''
     widget_filter: ''
     filter_condition: ''
-    kpi_icon_pos: metric
+    kpi_icon_pos: header
     kpi_icon_name: auto
     kpi_icon: auto
-    kpi_icon_color: '#22c55e'
+    kpi_icon_color: ''
     kpi_font_color: ''
-    apply_limit_to_kpi: true
-    kpi_style: standard
-    versus_mode: category_split
+    apply_limit_to_kpi: false
+    kpi_style: versus
+    versus_mode: highest_vs_lowest
     versus_center_title: ''
     versus_status_text: ''
     versus_status_col: ''
@@ -160,8 +83,172 @@ dashboards:
     versus_right_icon: ''
     versus_icon_size: md
     versus_font_size: lg
+    versus_badge_mode: hidden
+    versus_show_share: false
     custom_height_px: null
-  - id: w_7w76ckwa
+  - id: combo_1796997437739
+    chart_type: composite
+    title: Active Quakes & Peak Magnitude
+    width_span: 6
+    height_size: md
+    split_direction: vertical
+    slots:
+    - id: unpacked_1796997426291_0
+      map_mode: choropleth_world
+      map_layer_mode: auto
+      map_side_legend: auto
+      map_color_ramp: crimson
+      lat_col: lat
+      lon_col: lon
+      label_col: ids
+      metric_col: ''
+      category_col: status
+      map_style: dark
+      title: Active Quakes
+      description: ''
+      chart_type: kpi
+      table_name: gold_live_earthquake_cluster
+      x_column: status
+      y_column: mag
+      y_columns: null
+      split_column: ''
+      curve_style: straight
+      time_column: time
+      icon_column: ''
+      race_top_n: 10
+      race_cumulative: false
+      pie_label_mode: both
+      show_data_labels: false
+      show_grid: true
+      legend_mode: auto
+      ref_line: null
+      line_dots: auto
+      hbar_style: classic
+      line_width: 2.5
+      dot_size: 3.5
+      show_donut_total: true
+      aggregation: COUNT
+      sort_by: metric_desc
+      limit: 500
+      bins: 10
+      number_format: full
+      number_decimals: 1
+      unit_prefix: ''
+      unit_suffix: ''
+      date_format: auto
+      show_axis_titles: false
+      x_axis_label: ''
+      y_axis_label: ''
+      color_palette: vibrant
+      custom_color: '#10b981'
+      width_span: 6
+      height_size: md
+      content: ''
+      image_url: ''
+      caption: ''
+      widget_filter: ''
+      filter_condition: ''
+      kpi_icon_pos: header
+      kpi_icon_name: waves
+      kpi_icon: waves
+      kpi_icon_color: '#f59e0b'
+      kpi_font_color: '#f59e0b'
+      apply_limit_to_kpi: true
+      kpi_style: standard
+      versus_mode: category_split
+      versus_center_title: ''
+      versus_status_text: ''
+      versus_status_col: ''
+      versus_left_cat: ''
+      versus_right_cat: ''
+      versus_left_col: mag
+      versus_right_col: place
+      versus_left_label: ''
+      versus_right_label: ''
+      versus_left_icon: ''
+      versus_right_icon: ''
+      versus_icon_size: md
+      versus_font_size: lg
+      custom_height_px: 173
+    - id: unpacked_1796916066651_0
+      map_mode: choropleth_world
+      map_layer_mode: auto
+      map_side_legend: auto
+      map_color_ramp: crimson
+      lat_col: lat
+      lon_col: lon
+      label_col: ids
+      metric_col: ''
+      category_col: status
+      map_style: dark
+      title: Peak Magnitude
+      description: ''
+      chart_type: kpi
+      table_name: gold_live_earthquake_cluster
+      x_column: status
+      y_column: mag
+      y_columns: null
+      split_column: ''
+      curve_style: straight
+      time_column: time
+      icon_column: ''
+      race_top_n: 10
+      race_cumulative: false
+      pie_label_mode: both
+      show_data_labels: false
+      show_grid: true
+      legend_mode: auto
+      ref_line: null
+      line_dots: auto
+      hbar_style: classic
+      line_width: 2.5
+      dot_size: 3.5
+      show_donut_total: true
+      aggregation: MAX
+      sort_by: metric_desc
+      limit: 500
+      bins: 10
+      number_format: full
+      number_decimals: 1
+      unit_prefix: ''
+      unit_suffix: ''
+      date_format: auto
+      show_axis_titles: false
+      x_axis_label: ''
+      y_axis_label: ''
+      color_palette: sunset
+      custom_color: '#10b981'
+      width_span: 4
+      height_size: sm
+      content: ''
+      image_url: ''
+      caption: ''
+      widget_filter: ''
+      filter_condition: ''
+      kpi_icon_pos: metric
+      kpi_icon_name: auto
+      kpi_icon: auto
+      kpi_icon_color: '#ef4444'
+      kpi_font_color: ''
+      apply_limit_to_kpi: true
+      kpi_style: standard
+      versus_mode: category_split
+      versus_center_title: ''
+      versus_status_text: ''
+      versus_status_col: ''
+      versus_left_cat: ''
+      versus_right_cat: ''
+      versus_left_col: mag
+      versus_right_col: place
+      versus_left_label: ''
+      versus_right_label: ''
+      versus_left_icon: ''
+      versus_right_icon: ''
+      versus_icon_size: md
+      versus_font_size: lg
+      custom_height_px: null
+    custom_height_px: 360
+  - id: unpacked_1796997426291_1
     map_mode: choropleth_world
     map_layer_mode: both
     map_side_legend: auto
@@ -237,7 +324,7 @@ dashboards:
     versus_right_icon: ''
     versus_icon_size: md
     versus_font_size: lg
-    custom_height_px: null
+    custom_height_px: 345
   - id: w_tui3a51y
     map_mode: pins
     map_layer_mode: auto
@@ -285,83 +372,6 @@ dashboards:
     x_axis_label: ''
     y_axis_label: ''
     color_palette: vibrant
-    custom_color: '#10b981'
-    width_span: 6
-    height_size: md
-    content: ''
-    image_url: ''
-    caption: ''
-    widget_filter: ''
-    filter_condition: ''
-    kpi_icon_pos: header
-    kpi_icon_name: auto
-    kpi_icon: auto
-    kpi_icon_color: ''
-    kpi_font_color: ''
-    apply_limit_to_kpi: true
-    kpi_style: versus
-    versus_mode: category_split
-    versus_center_title: ''
-    versus_status_text: ''
-    versus_status_col: ''
-    versus_left_cat: ''
-    versus_right_cat: ''
-    versus_left_col: mag
-    versus_right_col: place
-    versus_left_label: ''
-    versus_right_label: ''
-    versus_left_icon: ''
-    versus_right_icon: ''
-    versus_icon_size: md
-    versus_font_size: lg
-    custom_height_px: null
-  - id: w_ke5pieqk
-    map_mode: choropleth_world
-    map_layer_mode: auto
-    map_side_legend: auto
-    map_color_ramp: crimson
-    lat_col: lat
-    lon_col: lon
-    label_col: ids
-    metric_col: ''
-    category_col: status
-    map_style: dark
-    title: Quakes By Country
-    description: ''
-    chart_type: hbar
-    table_name: gold_live_earthquake_cluster
-    x_column: matched_region
-    y_column: mag
-    y_columns: null
-    split_column: ''
-    curve_style: straight
-    time_column: time
-    icon_column: ''
-    race_top_n: 10
-    race_cumulative: false
-    pie_label_mode: both
-    show_data_labels: false
-    show_grid: true
-    legend_mode: auto
-    ref_line: null
-    line_dots: auto
-    hbar_style: classic
-    line_width: 2.5
-    dot_size: 3.5
-    show_donut_total: true
-    aggregation: COUNT
-    sort_by: metric_desc
-    limit: 500
-    bins: 10
-    number_format: full
-    number_decimals: 1
-    unit_prefix: ''
-    unit_suffix: ''
-    date_format: auto
-    show_axis_titles: false
-    x_axis_label: Matched Region
-    y_axis_label: Count
-    color_palette: sunset
     custom_color: '#10b981'
     width_span: 6
     height_size: md
@@ -468,5 +478,82 @@ dashboards:
     versus_right_icon: ''
     versus_icon_size: md
     versus_font_size: lg
-    custom_height_px: null
+    custom_height_px: 402
+  - id: unpacked_1796908564437_1
+    map_mode: choropleth_world
+    map_layer_mode: auto
+    map_side_legend: auto
+    map_color_ramp: crimson
+    lat_col: lat
+    lon_col: lon
+    label_col: ids
+    metric_col: ''
+    category_col: status
+    map_style: dark
+    title: Quakes By Country
+    description: ''
+    chart_type: hbar
+    table_name: gold_live_earthquake_cluster
+    x_column: matched_region
+    y_column: mag
+    y_columns: null
+    split_column: ''
+    curve_style: straight
+    time_column: time
+    icon_column: ''
+    race_top_n: 10
+    race_cumulative: false
+    pie_label_mode: both
+    show_data_labels: false
+    show_grid: true
+    legend_mode: auto
+    ref_line: null
+    line_dots: auto
+    hbar_style: classic
+    line_width: 2.5
+    dot_size: 3.5
+    show_donut_total: true
+    aggregation: COUNT
+    sort_by: metric_desc
+    limit: 500
+    bins: 10
+    number_format: full
+    number_decimals: 1
+    unit_prefix: ''
+    unit_suffix: ''
+    date_format: auto
+    show_axis_titles: false
+    x_axis_label: Matched Region
+    y_axis_label: Count
+    color_palette: sunset
+    custom_color: '#10b981'
+    width_span: 6
+    height_size: md
+    content: ''
+    image_url: ''
+    caption: ''
+    widget_filter: ''
+    filter_condition: ''
+    kpi_icon_pos: header
+    kpi_icon_name: auto
+    kpi_icon: auto
+    kpi_icon_color: ''
+    kpi_font_color: ''
+    apply_limit_to_kpi: true
+    kpi_style: versus
+    versus_mode: category_split
+    versus_center_title: ''
+    versus_status_text: ''
+    versus_status_col: ''
+    versus_left_cat: ''
+    versus_right_cat: ''
+    versus_left_col: mag
+    versus_right_col: place
+    versus_left_label: ''
+    versus_right_label: ''
+    versus_left_icon: ''
+    versus_right_icon: ''
+    versus_icon_size: md
+    versus_font_size: lg
+    custom_height_px: 303
   is_landscape: false
